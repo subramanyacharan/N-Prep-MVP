@@ -47,9 +47,9 @@ export default function TestSeriesScreen() {
           <button
             type="button"
             onClick={() => navigate('/tests/mpsc-22')}
-            className="mt-3 rounded-full border border-nprep px-4 py-1.5 text-sm font-semibold text-nprep"
+            className="mt-3 rounded-full border border-nprep px-3 py-1.5 text-xs font-semibold text-nprep"
           >
-            Attempt
+            {series.isFree ? 'Attempt · FREE' : 'Attempt'}
           </button>
         </article>
         <p className="mb-2 mt-4 text-sm text-muted">Past Tests</p>

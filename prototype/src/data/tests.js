@@ -7,7 +7,7 @@ export const testTabs = [
 ]
 
 export const liveTests = [
-  { id: 'nashta-7', title: 'NASHTA - 7', date: '10', month: 'Jan', meta: '90 Mins · 100 Marks', interested: '4788 interested', badge: 'In 18 days', isFree: true },
+  { id: 'nashta-7', title: 'NASHTA - 7', date: '10', month: 'Jan', meta: '90 Mins · 100 Marks', interested: '4788 interested', badge: 'LIVE', live: true, isFree: true },
   { id: 'chn-norcet', title: 'CHN NORCET 12 Pre Board', date: '17', month: 'Jan', meta: '90 Mins · 100 Marks', interested: '3541 interested', badge: 'In 25 days', isFree: false },
   { id: 'nashta-8', title: 'NASHTA - 8', date: '24', month: 'Jan', meta: '90 Mins · 100 Marks', interested: '3810 interested', badge: 'In 32 days', isFree: false },
   { id: 'peds-norcet', title: 'Pediatrics NORCET 12 Pro Board', date: '31', month: 'Jan', meta: '90 Mins · 100 Marks', interested: '3646 interested', badge: 'In 39 days', isFree: false },

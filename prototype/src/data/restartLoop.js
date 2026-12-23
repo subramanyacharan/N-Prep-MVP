@@ -18,6 +18,112 @@ export const studyDurations = [
 export const studyTimes = reminderWindows
 export { preparationGoals }
 
+export const workSchedules = [
+  { id: 'fixed-day', label: 'Fixed day shift' },
+  { id: 'fixed-night', label: 'Fixed night shift' },
+  { id: 'rotational', label: 'Rotational shifts' },
+  { id: 'weekly-changing', label: 'Weekly changing shifts' },
+  { id: 'general', label: 'General / Fixed office hours' },
+  { id: 'student', label: 'Student' },
+  { id: 'not-working', label: 'Not currently working' },
+]
+
+export const shiftTimings = [
+  { id: '6-2', label: '6 AM – 2 PM' },
+  { id: '7-3', label: '7 AM – 3 PM' },
+  { id: '8-4', label: '8 AM – 4 PM' },
+  { id: '9-5', label: '9 AM – 5 PM' },
+  { id: '14-22', label: '2 PM – 10 PM' },
+  { id: '18-6', label: '6 PM – 6 AM' },
+  { id: '19-7', label: '7 PM – 7 AM' },
+  { id: 'custom', label: 'Other / Custom timing' },
+]
+
+export const shiftChangeFrequencies = [
+  { id: 'few-days', label: 'Every few days' },
+  { id: 'every-week', label: 'Every week' },
+  { id: 'occasionally', label: 'Occasionally' },
+  { id: 'unpredictable', label: 'Unpredictable' },
+]
+
+export function needsUsualShiftTiming(schedule) {
+  return schedule === 'fixed-day' || schedule === 'fixed-night' || schedule === 'general'
+}
+
+export function needsShiftChangeFrequency(schedule) {
+  return schedule === 'rotational' || schedule === 'weekly-changing'
+}
+
+export function hidesWorkShiftQuestions(schedule) {
+  return schedule === 'student' || schedule === 'not-working'
+}
+
+export function workScheduleLabel(id) {
+  return workSchedules.find((item) => item.id === id)?.label || 'Not selected yet'
+}
+
+export function shiftTimingLabel(id, customTiming) {
+  if (id === 'custom') return customTiming?.trim() || 'Custom timing'
+  return shiftTimings.find((item) => item.id === id)?.label || 'Not selected yet'
+}
+
+export function shiftChangeFrequencyLabel(id) {
+  return shiftChangeFrequencies.find((item) => item.id === id)?.label || 'Not selected yet'
+}
+
+export function scheduleSummary(journey) {
+  if (!journey.workSchedule) return 'Work schedule not selected yet'
+  const parts = [workScheduleLabel(journey.workSchedule)]
+  if (needsUsualShiftTiming(journey.workSchedule) && journey.shiftTiming) {
+    parts.push(shiftTimingLabel(journey.shiftTiming, journey.customShiftTiming))
+  }
+  if (needsShiftChangeFrequency(journey.workSchedule) && journey.shiftChangeFrequency) {
+    parts.push(`Changes ${shiftChangeFrequencyLabel(journey.shiftChangeFrequency).toLowerCase()}`)
+  }
+  return parts.join(' · ')
+}
+
+export function reminderBehaviourNote(journey) {
+  if (journey.workSchedule === 'student') {
+    return 'This reminder uses your preferred study time. Student check-in does not ask work-shift questions.'
+  }
+  if (journey.workSchedule === 'not-working') {
+    return 'This reminder uses your preferred study time. Work-shift questions stay hidden while you are not working.'
+  }
+  if (needsUsualShiftTiming(journey.workSchedule)) {
+    return 'This reminder uses your preferred study time. Shift timing is stored separately and is not treated as study availability.'
+  }
+  if (needsShiftChangeFrequency(journey.workSchedule)) {
+    return 'Your shifts can change, so this reminder follows the latest preferred study time. Update your work schedule whenever availability changes.'
+  }
+  return 'This simulated reminder uses the preferred study time collected during check-in.'
+}
+
+export function normalizeScheduleFields({
+  workSchedule,
+  shiftTiming,
+  customShiftTiming,
+  shiftChangeFrequency,
+}) {
+  const next = {
+    workSchedule: workSchedule || null,
+    shiftTiming: null,
+    customShiftTiming: '',
+    shiftChangeFrequency: null,
+  }
+
+  if (needsUsualShiftTiming(workSchedule)) {
+    next.shiftTiming = shiftTiming || null
+    next.customShiftTiming = shiftTiming === 'custom' ? customShiftTiming || '' : ''
+  }
+
+  if (needsShiftChangeFrequency(workSchedule)) {
+    next.shiftChangeFrequency = shiftChangeFrequency || null
+  }
+
+  return next
+}
+
 export const activities = {
   quiz: {
     id: 'activity-quiz',
@@ -77,6 +183,11 @@ export const defaultJourney = {
   barrier: null,
   studyDuration: null,
   studyTime: null,
+  workSchedule: null,
+  shiftTiming: null,
+  customShiftTiming: '',
+  shiftChangeFrequency: null,
+  nextWeekScheduleAnswer: null,
   goal: null,
   openedDays: [],
   pendingIncomplete: false,
@@ -234,9 +345,13 @@ export function getNotification(day, journey) {
       to: '/comeback/activity',
     },
     3: {
-      body: journey.studyTime
-        ? `It's ${journey.studyTime.toLowerCase()}. Continue with a short session.`
-        : 'Return at your preferred study time and continue with a short session.',
+      body: needsShiftChangeFrequency(journey.workSchedule)
+        ? journey.studyTime
+          ? `It's ${journey.studyTime.toLowerCase()}. If your shift changed, you can update your availability.`
+          : 'Return at your preferred study time. You can update your work schedule if availability changed.'
+        : journey.studyTime
+          ? `It's ${journey.studyTime.toLowerCase()}. Continue with a short session.`
+          : 'Return at your preferred study time and continue with a short session.',
       to: '/comeback/reminder',
     },
     4: {

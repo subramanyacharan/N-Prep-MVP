@@ -36,6 +36,7 @@ export default function TestsScreen() {
   const visiblePyq = isComeback && freeOnly ? pyqTests.filter((item) => item.isFree) : pyqTests
   const showMiniCurrent = !isComeback || !freeOnly || miniTestCurrent.isFree
   const showDailyCurrent = !isComeback || !freeOnly || dailyTestCurrent.isFree
+  const liveTestOn = liveTests.some((test) => test.live)
 
   return (
     <Screen className="page-pattern">
@@ -49,26 +50,44 @@ export default function TestsScreen() {
         </div>
       </header>
 
-      <div className="flex gap-3 overflow-x-auto px-4 pb-3 nprep-scroll">
-        {testTabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => setParams({ type: tab.id })}
-            className="flex w-[68px] shrink-0 flex-col items-center gap-1"
-          >
-            <span
-              className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-sm ${
-                activeTab === tab.id ? 'ring-2 ring-nprep' : ''
-              }`}
+      <div className="flex gap-3 overflow-x-auto px-4 pb-3 pt-2 nprep-scroll">
+        {testTabs.map((tab) => {
+          const tabBadge =
+            tab.id === 'daily' || tab.id === 'mini'
+              ? 'FREE'
+              : tab.id === 'live' && liveTestOn
+                ? 'LIVE'
+                : null
+
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setParams({ type: tab.id })}
+              className="flex w-[68px] shrink-0 flex-col items-center gap-1"
             >
-              <Icon name="tests" className="h-5 w-5 text-nprep" />
-            </span>
-            <span className={`text-[11px] ${activeTab === tab.id ? 'font-semibold text-nprep' : 'text-slate-500'}`}>
-              {tab.label}
-            </span>
-          </button>
-        ))}
+              <span
+                className={`relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-sm ${
+                  activeTab === tab.id ? 'ring-2 ring-nprep' : ''
+                }`}
+              >
+                {tabBadge ? (
+                  <span
+                    className={`absolute -top-1.5 rounded-full px-1.5 py-px text-[8px] font-bold leading-none tracking-wide ${
+                      tabBadge === 'LIVE' ? 'bg-rose-50 text-rose-500' : 'bg-emerald-50 text-emerald-700'
+                    }`}
+                  >
+                    {tabBadge}
+                  </span>
+                ) : null}
+                <Icon name="tests" className="h-5 w-5 text-nprep" />
+              </span>
+              <span className={`text-[11px] ${activeTab === tab.id ? 'font-semibold text-nprep' : 'text-slate-500'}`}>
+                {tab.label}
+              </span>
+            </button>
+          )
+        })}
       </div>
 
       {isComeback ? (
@@ -95,9 +114,13 @@ export default function TestsScreen() {
                 <div className="flex-1">
                   <div className="flex items-start justify-between gap-2">
                     <h2 className="font-bold">{test.title}</h2>
-                    <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700">
-                      {test.badge}
-                    </span>
+                    {test.live ? (
+                      <span className="text-xs font-semibold text-rose-500">● LIVE</span>
+                    ) : (
+                      <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700">
+                        {test.badge}
+                      </span>
+                    )}
                   </div>
                   <p className="text-xs text-muted">{test.meta}</p>
                   {isComeback ? (
@@ -111,9 +134,9 @@ export default function TestsScreen() {
                 <button
                   type="button"
                   onClick={() => navigate(`/tests/${test.id}`)}
-                  className="rounded-full border border-nprep px-4 py-1.5 text-sm font-semibold text-nprep"
+                  className="rounded-full border border-nprep px-3 py-1.5 text-xs font-semibold text-nprep"
                 >
-                  Register
+                  {test.isFree ? 'Register & Attend · FREE' : 'Register & Attend'}
                 </button>
               </div>
             </article>
@@ -315,9 +338,9 @@ function CurrentTestCard({ test, onAttempt, isComeback }) {
         <button
           type="button"
           onClick={onAttempt}
-          className="rounded-full border border-nprep px-4 py-1.5 text-sm font-semibold text-nprep"
+          className="rounded-full border border-nprep px-3 py-1.5 text-xs font-semibold text-nprep"
         >
-          Attempt
+          {test.isFree ? 'Attempt · FREE' : 'Attempt'}
         </button>
       </div>
     </article>

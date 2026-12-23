@@ -23,6 +23,7 @@ import ProgressScreen from './screens/comeback/ProgressScreen'
 import RestartScreen from './screens/comeback/RestartScreen'
 import ChallengeScreen from './screens/comeback/ChallengeScreen'
 import RecapScreen from './screens/comeback/RecapScreen'
+import ScheduleUpdateScreen from './screens/comeback/ScheduleUpdateScreen'
 
 const times = {
   '/home': '10:32',
@@ -78,6 +79,7 @@ export default function App() {
         <Route path="/quiz" element={<SampleQuestionScreen />} />
         <Route path="/saved" element={<SavedResourcesScreen />} />
         <Route path="/comeback/check-in" element={<CheckInScreen />} />
+        <Route path="/comeback/schedule" element={<ScheduleUpdateScreen />} />
         <Route path="/comeback/activity" element={<ActivityScreen />} />
         <Route path="/comeback/reminder" element={<ReminderScreen />} />
         <Route path="/comeback/progress" element={<ProgressScreen />} />

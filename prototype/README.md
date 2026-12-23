@@ -58,7 +58,7 @@ prototype/
 
 ## Comeback journey
 
-1. Day 1 check-in: barrier, study duration, preferred study time, preparation goal
+1. Day 1 check-in: barrier, study duration, current work schedule, preferred study time, preparation goal
 2. Day 2 recommended short activity using Daily Quiz, QBank, a free video, or a free test
 3. Day 3 reminder at the preferred study time
 4. Day 4 progress from recorded prototype activity

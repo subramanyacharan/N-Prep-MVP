@@ -3,10 +3,11 @@ import { Screen } from '../../components/layout/Screen'
 import { Avatar } from '../../components/ui/Avatar'
 import { Icon } from '../../components/ui/Icons'
 import { usePrototype } from '../../context/PrototypeContext'
+import { scheduleSummary } from '../../data/restartLoop'
 
 export default function ProfileScreen() {
   const navigate = useNavigate()
-  const { user, isComeback } = usePrototype()
+  const { user, isComeback, journey } = usePrototype()
 
   return (
     <Screen nav={false} className="bg-[#f4f7fb]">
@@ -67,6 +68,17 @@ export default function ProfileScreen() {
             <div>
               <p className="font-semibold">Study Restart progress</p>
               <p className="text-xs text-muted">Proposed progress from recorded activity</p>
+            </div>
+            <Icon name="chevron" className="h-4 w-4 text-slate-400" />
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('/comeback/schedule', { state: { from: '/profile' } })}
+            className="mx-4 mt-3 flex w-[calc(100%-2rem)] items-center justify-between rounded-3xl bg-white p-4 text-left shadow-sm"
+          >
+            <div>
+              <p className="font-semibold">Update Work Schedule</p>
+              <p className="text-xs text-muted">{scheduleSummary(journey)}</p>
             </div>
             <Icon name="chevron" className="h-4 w-4 text-slate-400" />
           </button>

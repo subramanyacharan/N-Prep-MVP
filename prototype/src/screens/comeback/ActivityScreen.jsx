@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { ComebackShell } from '../../components/comeback/ComebackShell'
 import { FreeBadge } from '../../components/ui/FreeBadge'
 import { usePrototype } from '../../context/PrototypeContext'
-import { barrierLabel, durationLabel } from '../../data/restartLoop'
+import { barrierLabel, durationLabel, scheduleSummary } from '../../data/restartLoop'
 
 export default function ActivityScreen() {
   const navigate = useNavigate()
@@ -35,6 +35,14 @@ export default function ActivityScreen() {
           <div className="flex justify-between gap-3">
             <dt className="text-muted">Goal</dt>
             <dd className="font-medium">{journey.goal || 'Not selected yet'}</dd>
+          </div>
+          <div className="flex justify-between gap-3">
+            <dt className="text-muted">Work schedule</dt>
+            <dd className="text-right font-medium">{scheduleSummary(journey)}</dd>
+          </div>
+          <div className="flex justify-between gap-3">
+            <dt className="text-muted">Preferred study time</dt>
+            <dd className="font-medium">{journey.studyTime || 'Not selected yet'}</dd>
           </div>
         </dl>
         {completedToday ? (

@@ -1,7 +1,10 @@
+import { useNavigate } from 'react-router-dom'
 import { ComebackShell, MetricCard } from '../../components/comeback/ComebackShell'
 import { usePrototype } from '../../context/PrototypeContext'
+import { scheduleSummary } from '../../data/restartLoop'
 
 export default function ProgressScreen() {
+  const navigate = useNavigate()
   const { metrics, journey } = usePrototype()
 
   return (
@@ -31,6 +34,18 @@ export default function ProgressScreen() {
             Latest activity: {journey.activities[journey.activities.length - 1].title}
           </p>
         ) : null}
+      </div>
+      <div className="mt-4 rounded-3xl bg-white p-4 shadow-sm">
+        <p className="text-sm font-semibold">Current work schedule</p>
+        <p className="mt-2 text-sm text-slate-600">{scheduleSummary(journey)}</p>
+        <p className="mt-1 text-sm text-muted">Preferred study time: {journey.studyTime || 'Not selected yet'}</p>
+        <button
+          type="button"
+          onClick={() => navigate('/comeback/schedule', { state: { from: '/comeback/progress' } })}
+          className="mt-4 w-full rounded-full bg-slate-100 py-3 text-sm font-semibold text-slate-700"
+        >
+          Update Work Schedule
+        </button>
       </div>
     </ComebackShell>
   )

@@ -3,6 +3,7 @@ import { currentUser } from '../data/user'
 import {
   defaultJourney,
   getJourneyMetrics,
+  normalizeScheduleFields,
   recommendActivity,
   remindersReduced,
 } from '../data/restartLoop'
@@ -75,7 +76,22 @@ export function PrototypeProvider({ children }) {
       setJourney((current) => ({ ...current, demoDay: day }))
     }
 
-    function completeCheckIn({ barrier, studyDuration, studyTime, goal }) {
+    function completeCheckIn({
+      barrier,
+      studyDuration,
+      studyTime,
+      goal,
+      workSchedule,
+      shiftTiming,
+      customShiftTiming,
+      shiftChangeFrequency,
+    }) {
+      const schedule = normalizeScheduleFields({
+        workSchedule,
+        shiftTiming,
+        customShiftTiming,
+        shiftChangeFrequency,
+      })
       setUser((current) => ({ ...current, goal, reminderTime: studyTime }))
       setJourney((current) => ({
         ...current,
@@ -84,7 +100,40 @@ export function PrototypeProvider({ children }) {
         studyDuration,
         studyTime,
         goal,
+        ...schedule,
+        nextWeekScheduleAnswer: null,
         pendingIncomplete: false,
+      }))
+    }
+
+    function updateWorkSchedule({
+      workSchedule,
+      shiftTiming,
+      customShiftTiming,
+      shiftChangeFrequency,
+      studyTime,
+    }) {
+      const schedule = normalizeScheduleFields({
+        workSchedule,
+        shiftTiming,
+        customShiftTiming,
+        shiftChangeFrequency,
+      })
+      setUser((current) => ({ ...current, reminderTime: studyTime || current.reminderTime }))
+      setJourney((current) => ({
+        ...current,
+        ...schedule,
+        studyTime: studyTime || current.studyTime,
+        nextWeekScheduleAnswer: 'updated',
+      }))
+    }
+
+    function confirmNextWeekSchedule(answer) {
+      setJourney((current) => ({
+        ...current,
+        nextWeekScheduleAnswer: answer,
+        shiftChangeFrequency:
+          answer === 'frequent' ? 'unpredictable' : current.shiftChangeFrequency,
       }))
     }
 
@@ -178,6 +227,8 @@ export function PrototypeProvider({ children }) {
       reducedReminders,
       setDemoDay,
       completeCheckIn,
+      updateWorkSchedule,
+      confirmNextWeekSchedule,
       openNotification,
       markOpenedWithoutActivity,
       recordActivity,

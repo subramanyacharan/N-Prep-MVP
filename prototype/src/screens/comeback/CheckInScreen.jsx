@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ComebackShell } from '../../components/comeback/ComebackShell'
+import { ChoiceGroup, ScheduleFields, scheduleFieldsComplete } from '../../components/comeback/ScheduleFields'
 import { usePrototype } from '../../context/PrototypeContext'
 import { barriers, preparationGoals, studyDurations, studyTimes } from '../../data/restartLoop'
 
@@ -11,9 +12,30 @@ export default function CheckInScreen() {
   const [studyDuration, setStudyDuration] = useState(journey.studyDuration || '10')
   const [studyTime, setStudyTime] = useState(journey.studyTime || studyTimes[3])
   const [goal, setGoal] = useState(journey.goal || preparationGoals[0])
+  const [workSchedule, setWorkSchedule] = useState(journey.workSchedule || '')
+  const [shiftTiming, setShiftTiming] = useState(journey.shiftTiming || '')
+  const [customShiftTiming, setCustomShiftTiming] = useState(journey.customShiftTiming || '')
+  const [shiftChangeFrequency, setShiftChangeFrequency] = useState(journey.shiftChangeFrequency || '')
+
+  const canSave = scheduleFieldsComplete({
+    workSchedule,
+    shiftTiming,
+    customShiftTiming,
+    shiftChangeFrequency,
+  })
 
   function saveCheckIn() {
-    completeCheckIn({ barrier, studyDuration, studyTime, goal })
+    if (!canSave) return
+    completeCheckIn({
+      barrier,
+      studyDuration,
+      studyTime,
+      goal,
+      workSchedule,
+      shiftTiming,
+      customShiftTiming,
+      shiftChangeFrequency,
+    })
     navigate('/comeback/activity')
   }
 
@@ -46,12 +68,30 @@ export default function CheckInScreen() {
         value={studyDuration}
         onChange={setStudyDuration}
       />
+      <ScheduleFields
+        workSchedule={workSchedule}
+        shiftTiming={shiftTiming}
+        customShiftTiming={customShiftTiming}
+        shiftChangeFrequency={shiftChangeFrequency}
+        onWorkScheduleChange={(value) => {
+          setWorkSchedule(value)
+          setShiftTiming('')
+          setCustomShiftTiming('')
+          setShiftChangeFrequency('')
+        }}
+        onShiftTimingChange={setShiftTiming}
+        onCustomShiftTimingChange={setCustomShiftTiming}
+        onShiftChangeFrequencyChange={setShiftChangeFrequency}
+      />
       <ChoiceGroup
         title="Preferred study time"
         options={studyTimes.map((item) => ({ id: item, label: item }))}
         value={studyTime}
         onChange={setStudyTime}
       />
+      <p className="mt-2 px-1 text-xs leading-relaxed text-muted">
+        Preferred study time is when you want a reminder. It is not inferred from your work shift.
+      </p>
       <ChoiceGroup
         title="Preparation goal"
         options={preparationGoals.map((item) => ({ id: item, label: item }))}
@@ -62,32 +102,13 @@ export default function CheckInScreen() {
       <button
         type="button"
         onClick={saveCheckIn}
-        className="mt-5 w-full rounded-full bg-nprep py-3 text-sm font-semibold text-white"
+        disabled={!canSave}
+        className={`mt-5 w-full rounded-full py-3 text-sm font-semibold text-white ${
+          canSave ? 'bg-nprep' : 'bg-slate-300'
+        }`}
       >
         Save and see a short activity
       </button>
     </ComebackShell>
-  )
-}
-
-function ChoiceGroup({ title, options, value, onChange }) {
-  return (
-    <div className="mt-4 rounded-3xl bg-white p-4 shadow-sm">
-      <p className="text-sm font-semibold">{title}</p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {options.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => onChange(item.id)}
-            className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
-              value === item.id ? 'bg-nprep text-white' : 'bg-slate-100 text-slate-600'
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
-    </div>
   )
 }
