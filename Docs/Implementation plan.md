@@ -336,9 +336,9 @@ Checked navigation, all seven days, barrier selections, completed activities, mi
 
 ### Stage 6 — Lasting public link
 
-**Status:** planned. Details are in `Docs/Public hosting plan.md`.
+**Status:** complete. Details are in `Docs/Public hosting plan.md`.
 
-Publish the built prototype to GitHub Pages from a new dedicated repository. Do not use the existing parent `first-project` remote. After publishing, the showcase URL should open for anyone without the local Vite server.
+The prototype is published from the dedicated repository `https://github.com/subramanyacharan/N-Prep-MVP`. Anyone can open [https://subramanyacharan.github.io/N-Prep-MVP/](https://subramanyacharan.github.io/N-Prep-MVP/) without the local Vite server. The parent `first-project` remote was not used.
 
 ---
 

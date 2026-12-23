@@ -13,6 +13,12 @@ Say clearly that FREE labels, Save for Later, the barrier check-in, reminders, p
 
 ## Start the prototype
 
+Public sample: [https://subramanyacharan.github.io/N-Prep-MVP/](https://subramanyacharan.github.io/N-Prep-MVP/)
+
+Anyone with that link can open the prototype in a browser. No local server is required.
+
+For local editing:
+
 ```bash
 cd prototype
 npm install
@@ -47,13 +53,11 @@ Windows Firewall may ask to allow Node.js. Allow it for private networks.
 
 ## Let others open it from another place
 
-A lasting public link is planned in `Docs/Public hosting plan.md`. After publishing, share that GitHub Pages URL. Until then, local preview still works:
+Share this GitHub Pages URL:
 
-```bash
-cd prototype
-npm run build
-npm run preview -- --host 0.0.0.0 --port 4173
-```
+[https://subramanyacharan.github.io/N-Prep-MVP/](https://subramanyacharan.github.io/N-Prep-MVP/)
+
+The page stays online without this laptop running. Each visitor’s demo progress stays in that browser’s local storage.
 
 Do not present this as a live NPrep product. It is a sample prototype with local data only.
 

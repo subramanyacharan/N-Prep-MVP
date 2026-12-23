@@ -8,6 +8,10 @@ High-fidelity mobile recreation of the existing NPrep app for the **7-Day Study 
 
 Super Mode is unchanged. The restart loop uses existing free NPrep resources and does not create a new learning plan.
 
+## Public sample
+
+Open [https://subramanyacharan.github.io/N-Prep-MVP/](https://subramanyacharan.github.io/N-Prep-MVP/). This is a prototype with local sample data, not the live NPrep product.
+
 ## Run
 
 ```bash

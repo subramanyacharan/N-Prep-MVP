@@ -14,6 +14,7 @@
 - Sample lecture overlay with completion confirmation
 - Behaviour states: incomplete open, completed activity, missed day, lighter reminders, already active
 - Stage 5 final review and showcase guide
+- Stage 6 lasting public GitHub Pages link
 
 ## Preserved
 
@@ -21,9 +22,10 @@
 - Bottom navigation and sample drill-in screens
 - Existing visual styling and phone frame
 
-## Next
+## Public sample
 
-- Publish a lasting public GitHub Pages link, following `Docs/Public hosting plan.md`
+- Repository: [https://github.com/subramanyacharan/N-Prep-MVP](https://github.com/subramanyacharan/N-Prep-MVP)
+- Public URL: [https://subramanyacharan.github.io/N-Prep-MVP/](https://subramanyacharan.github.io/N-Prep-MVP/)
 
 ## Remaining after the prototype
 
